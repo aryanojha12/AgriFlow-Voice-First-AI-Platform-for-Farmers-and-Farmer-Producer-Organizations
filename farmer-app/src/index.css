@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* AgriFlow Kisan — GovTech visual system.
+   Deep forest green primary, warm off-white surfaces, muted green accents,
+   saffron reserved for the most important action (voice) and highlights. */
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+
+  /* primary: deep forest */
+  --color-leaf-950: #0e2318;
+  --color-leaf-900: #123222;
+  --color-leaf-800: #17402b;
+  --color-leaf-700: #1f5638;
+  --color-leaf-600: #2a6b47;
+  --color-leaf-200: #c9dccf;
+  --color-leaf-100: #e3ede6;
+  --color-leaf-50: #f1f6f2;
+
+  /* neutrals: warm off-white */
+  --color-soil-50: #fbfaf6;
+  --color-soil-100: #f4f3ee;
+  --color-soil-200: #e2e0d8;
+  --color-soil-300: #cfccc1;
+  --color-soil-500: #61665e;
+  --color-soil-700: #3b4039;
+
+  /* saffron: restrained accent */
+  --color-turmeric-600: #a9560a;
+  --color-turmeric-500: #c2660c;
+  --color-turmeric-400: #d9822b;
+  --color-turmeric-100: #fbefe0;
+
+  /* status */
+  --color-clay-600: #a8321e;
+  --color-clay-100: #fbebe7;
+  --color-sky-700: #1c4f78;
+  --color-sky-100: #e5eef6;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-soil-100 text-leaf-950 antialiased;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+:lang(hi) body, body:lang(hi) { line-height: 1.6; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--color-turmeric-400);
+  outline-offset: 2px;
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* recording indicator for the voice control */
+@keyframes rec-ring { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.6); opacity: 0; } }
+.rec-ring::before, .rec-ring::after {
+  content: ""; position: absolute; inset: 0; border-radius: 9999px;
+  border: 2px solid var(--color-turmeric-500); animation: rec-ring 1.6s ease-out infinite;
+}
+.rec-ring::after { animation-delay: .8s; }
+@keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+.wave span { display: inline-block; width: 4px; border-radius: 2px; background: var(--color-turmeric-500); animation: bar 1s ease-in-out infinite; transform-origin: center; }
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
