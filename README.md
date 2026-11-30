@@ -1,5 +1,9 @@
 # AgriFlow
 
+Demo links - 
+Farmer App: https://agriflow-voice-farmer.onrender.com
+Manager App: https://agriflow-voice-manager.onrender.com
+
 AI-assisted, multilingual, voice-first operations system for Farmer Producer Organizations (FPOs).
 
 Two apps, **one** backend and **one** database:
