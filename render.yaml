@@ -1,0 +1,44 @@
+# Render Blueprint: the API and both web apps on free plans. No secrets are stored in this file.
+# "sync: false" values are asked for when the Blueprint is first created (see DEPLOY.md).
+services:
+  - type: web
+    name: agriflow-voice-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: ALLOW_DEMO_LOGIN
+        value: "true"
+      - key: TZ
+        value: Asia/Kolkata
+      # the two web app addresses, separated by a comma
+      - key: CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: agriflow-voice-farmer
+    runtime: static
+    buildCommand: cd farmer-app && npm ci --include=dev && npm run build
+    staticPublishPath: ./farmer-app/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # the API address, for example https://agriflow-voice-api.onrender.com
+      - key: VITE_API_URL
+        sync: false
+
+  - type: web
+    name: agriflow-voice-manager
+    runtime: static
+    buildCommand: cd manager-app && npm ci --include=dev && npm run build
+    staticPublishPath: ./manager-app/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        sync: false

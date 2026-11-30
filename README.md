@@ -19,6 +19,13 @@ Two apps, **one** backend and **one** database:
 
 ---
 
+## Quick start with Docker (one click)
+
+Install Docker Desktop, then double-click `start-docker.bat` (or run `docker compose up -d --build`).
+Farmer App: http://localhost:8081 · Manager App: http://localhost:8082 · API: http://localhost:8080/api/health
+
+For public demo links on Render, follow [DEPLOY.md](DEPLOY.md). The setup below runs the project without Docker.
+
 ## Prerequisites (Windows)
 
 - Python 3.11+ (tested on 3.14) — `python --version`

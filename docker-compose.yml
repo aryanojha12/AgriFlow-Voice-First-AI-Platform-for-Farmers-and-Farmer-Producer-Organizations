@@ -1,0 +1,52 @@
+# Starts the API and both apps on your computer:  docker compose up -d --build
+# On Windows, double-click start-docker.bat. Optional settings: copy .env.example to .env.
+name: agriflow
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      APP_SECRET: ${APP_SECRET:-}
+      ALLOW_DEMO_LOGIN: ${ALLOW_DEMO_LOGIN:-true}
+      DEMO_DATE: ${DEMO_DATE:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+    volumes:
+      - agriflow-data:/data
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    restart: unless-stopped
+
+  farmer:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP: farmer-app
+    ports:
+      - "127.0.0.1:${FARMER_PORT:-8081}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  manager:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP: manager-app
+    ports:
+      - "127.0.0.1:${MANAGER_PORT:-8082}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  agriflow-data:
